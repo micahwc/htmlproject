@@ -37,12 +37,12 @@
                 letter-spacing: 0.05rem;
                 font-size: 0.9rem;
             }
-            .hero-section {
+            .hero_intro_zone {
                 min-height: calc(100vh - 56px);
                 display: flex;
                 align-items: center;
             }
-            .img-profile-home {
+            .img_profile_circle {
                 width: 280px;
                 height: 280px;
                 object-fit: cover;
@@ -50,14 +50,22 @@
                 box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
                 transition: transform 0.3s ease;
             }
-            .img-profile-home:hover {
+            .img_profile_circle:hover {
                 transform: scale(1.03);
             }
-            .social-icon {
+            .social_icon_bubble {
                 background-color: #0f766e !important;
                 color: white !important;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                height: 3.5rem;
+                width: 3.5rem;
+                border-radius: 50%;
+                text-decoration: none;
+                transition: background-color 0.3s ease;
             }
-            .social-icon:hover {
+            .social_icon_bubble:hover {
                 background-color: #0d9488 !important;
             }
         </style>
@@ -82,7 +90,7 @@
         </nav>
 
         <!-- Page Content-->
-        <div class="hero-section" id="about">
+        <div class="hero_intro_zone" id="about">
             <div class="container py-5">
                 <div class="row align-items-center">
                     <!-- Text Info Column -->
@@ -102,12 +110,12 @@
                             I also served a two-year LDS mission in South Carolina, where I learned to speak fluent Spanish and found great joy in serving my fellow man.
                         </p>
                         <div class="social-icons">
-                            <a class="social-icon" href="mailto:placeholder@example.com"><i class="fas fa-envelope"></i></a>
+                            <a class="social_icon_bubble" href="mailto:placeholder@example.com"><i class="fas fa-envelope"></i></a>
                         </div>
                     </div>
                     <!-- Image Column -->
                     <div class="col-lg-4 text-center mt-5 mt-lg-0">
-                        <img class="img-fluid rounded-circle img-profile-home" src="assets/img/myface.JPG" alt="Micah Wolf Cooley Profile Photo" />
+                        <img class="img-fluid rounded-circle img_profile_circle" src="assets/img/myface.JPG" alt="Micah Wolf Cooley Profile Photo" />
                     </div>
                 </div>
             </div>

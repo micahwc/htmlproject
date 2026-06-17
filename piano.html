@@ -39,7 +39,7 @@
         }
 
         /* Game Panel Styles */
-        .game-panel {
+        .guessing_game_box {
             background: rgba(255, 255, 255, 0.05);
             border: 2px solid #3a7bd5;
             border-radius: 15px;
@@ -52,7 +52,7 @@
             box-sizing: border-box;
         }
 
-        .game-panel h2 {
+        .guessing_game_box h2 {
             margin-top: 0;
             font-size: 1.3em;
             color: #00d2ff;
@@ -84,7 +84,7 @@
             transform: translateY(0);
         }
 
-        .feedback-msg {
+        .feedback_msg_bubble {
             font-size: 1.1em;
             color: #a8b2d1;
             min-height: 40px;
@@ -97,20 +97,20 @@
             line-height: 1.4;
         }
 
-        .feedback-msg.success {
+        .feedback_msg_bubble.success {
             color: #10b981;
             border: 1px solid #10b981;
             background: rgba(16, 185, 129, 0.1);
             font-weight: bold;
         }
 
-        .feedback-msg.error {
+        .feedback_msg_bubble.error {
             color: #ef4444;
             border: 1px solid #ef4444;
             background: rgba(239, 68, 68, 0.1);
         }
 
-        .piano-container {
+        .piano_shell_case {
             background: #000;
             padding: 40px 20px 20px 20px;
             border-radius: 20px;
@@ -120,13 +120,13 @@
             margin-bottom: 20px;
         }
 
-        .keyboard {
+        .keyboard_row {
             display: flex;
             position: relative;
         }
 
         /* White keys */
-        .key {
+        .piano_key {
             width: 60px;
             height: 240px;
             background: linear-gradient(to bottom, #fff 0%, #ebebeb 80%, #f5f5f5 100%);
@@ -140,7 +140,7 @@
             transition: background 0.1s ease;
         }
 
-        .key:active, .key.active {
+        .piano_key:active, .piano_key.active {
             background: linear-gradient(to bottom, #ebebeb 0%, #dcdcdc 80%, #eaeaea 100%);
             height: 236px;
             margin-top: 4px;
@@ -148,7 +148,7 @@
         }
 
         /* Black keys */
-        .key.black {
+        .piano_key.black_key {
             width: 36px;
             height: 140px;
             background: linear-gradient(to bottom, #333 0%, #000 80%, #222 100%);
@@ -161,7 +161,7 @@
             transition: background 0.1s ease;
         }
 
-        .key.black:active, .key.black.active {
+        .piano_key.black_key:active, .piano_key.black_key.active {
             background: linear-gradient(to bottom, #222 0%, #111 80%, #000 100%);
             height: 138px;
             margin-top: 2px;
@@ -169,7 +169,7 @@
         }
 
         /* Label on keys */
-        .key-label {
+        .key_label_text {
             position: absolute;
             bottom: 15px;
             left: 50%;
@@ -181,14 +181,14 @@
             text-align: center;
         }
 
-        .key.black .key-label {
+        .piano_key.black_key .key_label_text {
             color: #aaa;
             bottom: 10px;
             font-size: 0.8em;
         }
 
         /* Keyboard controls helper */
-        .instructions {
+        .guide_box {
             background: rgba(255, 255, 255, 0.05);
             padding: 15px 25px;
             border-radius: 10px;
@@ -200,7 +200,7 @@
             margin-bottom: 20px;
         }
 
-        .kbd-btn {
+        .keyboard_button_tag {
             background: #333;
             color: #00d2ff;
             padding: 2px 6px;
@@ -210,7 +210,7 @@
         }
 
         /* Navigation link */
-        .back-link {
+        .back_link_portal {
             color: #00d2ff;
             text-decoration: none;
             font-weight: bold;
@@ -220,7 +220,7 @@
             margin-top: 10px;
         }
 
-        .back-link:hover {
+        .back_link_portal:hover {
             color: #3a7bd5;
             border-color: #3a7bd5;
         }
@@ -232,43 +232,43 @@
     <p class="subtitle">Click the keys or use your computer keyboard to play. Try the guessing game below!</p>
 
     <!-- Note Guessing Game Panel -->
-    <div class="game-panel">
+    <div class="guessing_game_box">
         <h2>Ear Training Game</h2>
-        <button id="gameBtn" class="game-btn">Play Random Note</button>
-        <div id="gameFeedback" class="feedback-msg">
+        <button id="Mr_note_player" class="game-btn">Play Random Note</button>
+        <div id="game_feedback_speaker" class="feedback_msg_bubble">
             Click the button to listen to a note, then click the matching piano key to guess!
         </div>
     </div>
 
     <!-- Piano Keyboard -->
-    <div class="piano-container">
-        <div class="keyboard">
+    <div class="piano_shell_case">
+        <div class="keyboard_row">
             <!-- Octave 4 -->
-            <div class="key" data-note="C4" data-key="A"><span class="key-label">C<br><span class="kbd-btn">A</span></span></div>
-            <div class="key black" data-note="C#4" data-key="W"><span class="key-label">C#<br><span class="kbd-btn">W</span></span></div>
-            <div class="key" data-note="D4" data-key="S"><span class="key-label">D<br><span class="kbd-btn">S</span></span></div>
-            <div class="key black" data-note="D#4" data-key="E"><span class="key-label">D#<br><span class="kbd-btn">E</span></span></div>
-            <div class="key" data-note="E4" data-key="D"><span class="key-label">E<br><span class="kbd-btn">D</span></span></div>
-            <div class="key" data-note="F4" data-key="F"><span class="key-label">F<br><span class="kbd-btn">F</span></span></div>
-            <div class="key black" data-note="F#4" data-key="T"><span class="key-label">F#<br><span class="kbd-btn">T</span></span></div>
-            <div class="key" data-note="G4" data-key="G"><span class="key-label">G<br><span class="kbd-btn">G</span></span></div>
-            <div class="key black" data-note="G#4" data-key="Y"><span class="key-label">G#<br><span class="kbd-btn">Y</span></span></div>
-            <div class="key" data-note="A4" data-key="H"><span class="key-label">A<br><span class="kbd-btn">H</span></span></div>
-            <div class="key black" data-note="A#4" data-key="U"><span class="key-label">A#<br><span class="kbd-btn">U</span></span></div>
-            <div class="key" data-note="B4" data-key="J"><span class="key-label">B<br><span class="kbd-btn">J</span></span></div>
+            <div class="piano_key" data-note="C4" data-key="A"><span class="key_label_text">C<br><span class="keyboard_button_tag">A</span></span></div>
+            <div class="piano_key black_key" data-note="C#4" data-key="W"><span class="key_label_text">C#<br><span class="keyboard_button_tag">W</span></span></div>
+            <div class="piano_key" data-note="D4" data-key="S"><span class="key_label_text">D<br><span class="keyboard_button_tag">S</span></span></div>
+            <div class="piano_key black_key" data-note="D#4" data-key="E"><span class="key_label_text">D#<br><span class="keyboard_button_tag">E</span></span></div>
+            <div class="piano_key" data-note="E4" data-key="D"><span class="key_label_text">E<br><span class="keyboard_button_tag">D</span></span></div>
+            <div class="piano_key" data-note="F4" data-key="F"><span class="key_label_text">F<br><span class="keyboard_button_tag">F</span></span></div>
+            <div class="piano_key black_key" data-note="F#4" data-key="T"><span class="key_label_text">F#<br><span class="keyboard_button_tag">T</span></span></div>
+            <div class="piano_key" data-note="G4" data-key="G"><span class="key_label_text">G<br><span class="keyboard_button_tag">G</span></span></div>
+            <div class="piano_key black_key" data-note="G#4" data-key="Y"><span class="key_label_text">G#<br><span class="keyboard_button_tag">Y</span></span></div>
+            <div class="piano_key" data-note="A4" data-key="H"><span class="key_label_text">A<br><span class="keyboard_button_tag">H</span></span></div>
+            <div class="piano_key black_key" data-note="A#4" data-key="U"><span class="key_label_text">A#<br><span class="keyboard_button_tag">U</span></span></div>
+            <div class="piano_key" data-note="B4" data-key="J"><span class="key_label_text">B<br><span class="keyboard_button_tag">J</span></span></div>
             
             <!-- Octave 5 -->
-            <div class="key" data-note="C5" data-key="K"><span class="key-label">C5<br><span class="kbd-btn">K</span></span></div>
+            <div class="piano_key" data-note="C5" data-key="K"><span class="key_label_text">C5<br><span class="keyboard_button_tag">K</span></span></div>
         </div>
     </div>
 
-    <div class="instructions">
+    <div class="guide_box">
         <strong>Keyboard Controls:</strong><br>
-        White Keys: <span class="kbd-btn">A</span> <span class="kbd-btn">S</span> <span class="kbd-btn">D</span> <span class="kbd-btn">F</span> <span class="kbd-btn">G</span> <span class="kbd-btn">H</span> <span class="kbd-btn">J</span> <span class="kbd-btn">K</span><br>
-        Black Keys: <span class="kbd-btn">W</span> <span class="kbd-btn">E</span> <span class="kbd-btn">T</span> <span class="kbd-btn">Y</span> <span class="kbd-btn">U</span>
+        White Keys: <span class="keyboard_button_tag">A</span> <span class="keyboard_button_tag">S</span> <span class="keyboard_button_tag">D</span> <span class="keyboard_button_tag">F</span> <span class="keyboard_button_tag">G</span> <span class="keyboard_button_tag">H</span> <span class="keyboard_button_tag">J</span> <span class="keyboard_button_tag">K</span><br>
+        Black Keys: <span class="keyboard_button_tag">W</span> <span class="keyboard_button_tag">E</span> <span class="keyboard_button_tag">T</span> <span class="keyboard_button_tag">Y</span> <span class="keyboard_button_tag">U</span>
     </div>
 
-    <a href="scratch.html" class="back-link">Back to Music Page</a>
+    <a href="scratch.html" class="back_link_portal">Back to Music Page</a>
 
     <script>
         // Frequencies for piano notes
@@ -337,8 +337,8 @@
         }
 
         // Game Logic
-        const gameBtn = document.getElementById('gameBtn');
-        const gameFeedback = document.getElementById('gameFeedback');
+        const gameBtn = document.getElementById('Mr_note_player');
+        const gameFeedback = document.getElementById('game_feedback_speaker');
 
         function playRandomNote() {
             // Select random note
@@ -347,7 +347,7 @@
             gameState.isGuessing = true;
 
             // Update feedback UI
-            gameFeedback.className = "feedback-msg";
+            gameFeedback.className = "feedback_msg_bubble";
             gameFeedback.innerHTML = "Listen closely... Note played! Click on the piano or type to guess which note it was.";
             gameBtn.innerText = "Replay Note";
 
@@ -359,14 +359,13 @@
         function checkGuess(guessedNote) {
             if (guessedNote === gameState.activeNote) {
                 // Correct Guess!
-                gameFeedback.className = "feedback-msg success";
+                gameFeedback.className = "feedback_msg_bubble success";
                 gameFeedback.innerHTML = `🎉 Correct! The note was indeed <strong>${gameState.activeNote.replace('4','').replace('5','5')}</strong>!`;
                 gameBtn.innerText = "Play Random Note";
                 gameState.isGuessing = false;
             } else {
                 // Wrong Guess!
-                gameFeedback.className = "feedback-msg error";
-                // Convert flats/sharps for easier reading in message
+                gameFeedback.className = "feedback_msg_bubble error";
                 gameFeedback.innerHTML = `❌ Try again! That wasn't the correct note. Click <strong>"Replay Note"</strong> to hear it again.`;
             }
         }
@@ -383,7 +382,7 @@
         });
 
         // Event Listeners for UI Keys
-        const keys = document.querySelectorAll('.key');
+        const keys = document.querySelectorAll('.piano_key');
         
         keys.forEach(key => {
             key.addEventListener('mousedown', () => {

@@ -26,23 +26,23 @@
         /* 
           Two-column Flexbox Layout on wider screens 
         */
-        .resume-layout {
+        .resume_layout_grid {
             display: flex;
             flex-direction: column;
             gap: 30px;
         }
 
         @media (min-width: 768px) {
-            .resume-layout {
+            .resume_layout_grid {
                 flex-direction: row;
             }
-            .left-column {
+            .sidebar_city {
                 flex: 1;
                 max-width: 300px;
                 border-right: 2px solid #e2e8f0;
                 padding-right: 30px;
             }
-            .right-column {
+            .info_town {
                 flex: 2;
                 padding-left: 10px;
             }
@@ -52,7 +52,7 @@
             text-align: center;
             margin-bottom: 30px;
         }
-        .profile-pic {
+        .avatar_portrait {
             width: 150px;
             height: 150px;
             border-radius: 50%;
@@ -63,20 +63,20 @@
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
             transition: transform 0.3s ease;
         }
-        .profile-pic:hover {
+        .avatar_portrait:hover {
             transform: scale(1.05);
         }
-        .contact-info {
+        .contact_info_box {
             text-align: center;
             margin-bottom: 20px;
             color: #475569;
             font-size: 0.95em;
         }
-        .social-links {
+        .social_connections {
             text-align: center;
             margin: 20px 0;
         }
-        .social-links a {
+        .social_connections a {
             display: inline-block;
             padding: 8px 15px;
             background-color: #475569; /* Slate blue */
@@ -87,17 +87,17 @@
             width: 80%;
             box-sizing: border-box;
         }
-        .social-links a:hover {
+        .social_connections a:hover {
             background-color: #d97706; /* Amber Gold */
         }
         
-        .nav-buttons {
+        .navigation_links_row {
             display: flex;
             flex-direction: column;
             gap: 10px;
             margin: 20px 0;
         }
-        .nav-buttons a {
+        .navigation_links_row a {
             display: block;
             padding: 10px 15px;
             background-color: #475569; /* Slate blue */
@@ -109,7 +109,7 @@
             font-weight: bold;
             font-size: 0.9em;
         }
-        .nav-buttons a:hover {
+        .navigation_links_row a:hover {
             background-color: #d97706; /* Amber Gold */
         }
         h1 {
@@ -127,7 +127,7 @@
             text-transform: uppercase;
             letter-spacing: 0.05em;
         }
-        .section {
+        .resume_card_box {
             margin-bottom: 30px;
             padding: 20px;
             border: 2px solid #e2e8f0; /* Thin slate border */
@@ -135,7 +135,7 @@
             transition: all 0.2s ease;
             background-color: #f8fafc; /* Very light cool grey */
         }
-        .section:hover {
+        .resume_card_box:hover {
             transform: translateY(-2px);
             border-color: #d97706; /* Border highlights to Gold */
             box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
@@ -152,16 +152,16 @@
         li {
             margin-bottom: 10px;
         }
-        .job-title {
+        .work_role_title {
             font-weight: bold;
             color: #1e293b;
         }
-        .date {
+        .time_period {
             color: #64748b;
             font-style: italic;
             font-size: 0.9em;
         }
-        .back-to-me {
+        .back_to_me_portal {
             position: fixed;
             bottom: 30px;
             right: 30px;
@@ -176,7 +176,7 @@
             transition: all 0.3s ease;
             z-index: 10;
         }
-        .back-to-me:hover {
+        .back_to_me_portal:hover {
             background-color: #b45309; /* Darker amber gold */
             box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
             transform: translateY(-2px);
@@ -185,7 +185,7 @@
         /* 
           Skills-specific layout 
         */
-        .skills-list li {
+        .skills_grid_forest li {
             background-color: #f1f5f9;
             padding: 6px 12px;
             border-radius: 6px;
@@ -198,22 +198,22 @@
 </head>
 <body>
     <div class="container">
-        <div class="resume-layout">
+        <div class="resume_layout_grid">
             <!-- Left Sidebar Column: Photo, Contact, Navigation, Skills -->
-            <div class="left-column">
+            <div class="sidebar_city">
                 <div class="header">
-                    <img src="assets/img/myface.JPG" alt="Micah Wolf Cooley" class="profile-pic">
+                    <img src="assets/img/myface.JPG" alt="Micah Wolf Cooley" class="avatar_portrait">
                     <h1>Micah Wolf Cooley</h1>
-                    <div class="contact-info">
+                    <div class="contact_info_box">
                         <p><strong>(555) 123-4567</strong></p>
                         <p><a href="mailto:placeholder@example.com" style="color: #d97706; text-decoration: none; font-weight: bold;">placeholder@example.com</a></p>
                         <p>California / Utah</p>
                     </div>
-                    <div class="social-links">
+                    <div class="social_connections">
                         <a href="mailto:placeholder@example.com">Email Me</a>
                     </div>
                     
-                    <div class="nav-buttons">
+                    <div class="navigation_links_row">
                         <a href="#education">Education</a>
                         <a href="#experience">Experience</a>
                         <a href="#leadership">Leadership</a>
@@ -225,31 +225,31 @@
             </div>
 
             <!-- Right Column: Education, Experience, Leadership -->
-            <div class="right-column">
-                <div class="section" id="education">
+            <div class="info_town">
+                <div class="resume_card_box" id="education">
                     <h2>Education</h2>
                     <ul>
                         <li>
-                            <span class="job-title" style="font-size: 1.1em;">Brigham Young University</span>, Provo, UT
+                            <span class="work_role_title" style="font-size: 1.1em;">Brigham Young University</span>, Provo, UT
                             <br>Accounting Major
-                            <br><span class="date">Expected Graduation: 2029</span>
+                            <br><span class="time_period">Expected Graduation: 2029</span>
                         </li>
                     </ul>
                 </div>
 
-                <div class="section" id="experience">
+                <div class="resume_card_box" id="experience">
                     <h2>Experience</h2>
                     <ul>
                         <li style="margin-bottom: 20px;">
-                            <span class="job-title">HMC Solutions (Heffner-McLellan Cleaning Solutions)</span>
-                            <br><span class="date">Janitor | 2018 - 2019</span>
+                            <span class="work_role_title">HMC Solutions (Heffner-McLellan Cleaning Solutions)</span>
+                            <br><span class="time_period">Janitor | 2018 - 2019</span>
                             <ul>
                                <li>Cleaned and maintained various businesses and warehouses to ensure sanitization and safety standards.</li>
                             </ul>
                         </li>
                         <li style="margin-bottom: 20px;">
-                            <span class="job-title">Jersey Mike's</span>
-                            <br><span class="date">Crew Member | Various times (2021 - 2023)</span>
+                            <span class="work_role_title">Jersey Mike's</span>
+                            <br><span class="time_period">Crew Member | Various times (2021 - 2023)</span>
                             <ul>
                                 <li>Prepared fresh food, maintained kitchen cleanliness, washed dishes, and ensured a spotless store environment.</li>
                                 <li>Interacted daily with customers, delivering exceptional service and positive dining experiences.</li>
@@ -257,8 +257,8 @@
                             </ul>
                         </li>
                         <li>
-                            <span class="job-title">Asphalt Professionals</span>
-                            <br><span class="date">Runner | Jun 2020 – Sept 2020</span>
+                            <span class="work_role_title">Asphalt Professionals</span>
+                            <br><span class="time_period">Runner | Jun 2020 – Sept 2020</span>
                             <ul>
                                 <li>Set up and cleaned up job sites, establishing safe working perimeters.</li>
                                 <li>Prepared paving materials for crew use and completed deep organization of the main warehouse.</li>
@@ -268,12 +268,12 @@
                     </ul>
                 </div>
 
-                <div class="section" id="leadership">
+                <div class="resume_card_box" id="leadership">
                     <h2>Leadership & Service</h2>
                     <ul>
                         <li style="margin-bottom: 20px;">
-                            <span class="job-title">The Church of Jesus Christ of Latter-day Saints</span>, South Carolina
-                            <br><span class="date">Spanish-Speaking Missionary | Two-Year Service</span>
+                            <span class="work_role_title">The Church of Jesus Christ of Latter-day Saints</span>, South Carolina
+                            <br><span class="time_period">Spanish-Speaking Missionary | Two-Year Service</span>
                             <ul>
                                 <li>Served the local community and individuals, finding great joy in service to fellow man.</li>
                                 <li>Had opportunities to lead over many missionaries, including supervising multiple groups and coordinating Spanish-speaking missionaries across the mission.</li>
@@ -281,8 +281,8 @@
                             </ul>
                         </li>
                         <li>
-                            <span class="job-title">High School Student Government</span>
-                            <br><span class="date">Student Leader & Media Creator | High School Tenure</span>
+                            <span class="work_role_title">High School Student Government</span>
+                            <br><span class="time_period">Student Leader & Media Creator | High School Tenure</span>
                             <ul>
                                 <li>Participated in planning student government initiatives and community activities.</li>
                                 <li>Helped create, shoot, and edit multimedia promotional material for the school.</li>
@@ -291,9 +291,9 @@
                     </ul>
                 </div>
 
-                <div class="section" id="skills">
+                <div class="resume_card_box" id="skills">
                     <h2>Skills & Achievements</h2>
-                    <ul class="skills-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;">
+                    <ul class="skills_grid_forest" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;">
                         <li>Database Design & Development</li>
                         <li>Entity Relationship Diagramming</li>
                         <li>SQL</li>
@@ -311,6 +311,6 @@
     </div>
 
     <!-- Floating Back to Me Button -->
-    <a href="index.html" class="back-to-me">Back to Me</a>
+    <a href="index.html" class="back_to_me_portal">Back to Me</a>
 </body>
 </html>

@@ -1,0 +1,78 @@
+/* 
+  Custom Stylesheet for Scratch Page
+  This stylesheet is built from scratch and does not use Bootstrap.
+*/
+
+/* 
+  Requirement: Custom background color or background image.
+  Requirement: Style that specifies font family and color.
+  Style Definition 1: HTML/Body layout 
+*/
+body {
+    background-color: #fdfaf6; /* Warm cream/parchment background */
+    color: #3e3835;            /* Deep brownish charcoal for soft contrast */
+    font-family: 'Georgia', serif; /* Elegant serif font family */
+    margin: 40px auto;
+    max-width: 800px;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+
+/* 
+  Style Definition 2: Header formatting 
+*/
+#header {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    text-align: center;
+    border-top: 5px solid #800020; /* Classical Burgundy accent strip */
+}
+
+/* 
+  Style Definition 3: Headings style (font color and family) 
+*/
+h1, h2, h3 {
+    font-family: 'Times New Roman', Times, serif;
+    color: #800020; /* Deep Burgundy Red */
+}
+
+/* 
+  Style Definition 4: Custom styling for navigation links 
+*/
+nav a {
+    color: #800020; /* Burgundy links */
+    text-decoration: none;
+    font-weight: bold;
+    border-bottom: 1px dashed #800020;
+    transition: all 0.3s ease;
+}
+
+nav a:hover {
+    color: #d4af37; /* Warm Gold on hover */
+    border-bottom-color: #d4af37;
+}
+
+/* 
+  Style Definition 5: Main content block padding 
+*/
+#main-content {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-top: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    border-left: 5px solid #d4af37; /* Classical Gold accent border */
+}
+
+/* 
+  Style Definition 6: Tableau section styling 
+*/
+#tableau-section {
+    background-color: #f7f3eb; /* Soft ivory background */
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 2px dashed #d4af37; /* Gold dashed border */
+}

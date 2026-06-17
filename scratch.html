@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music - My Scratch Page</title>
+    <!-- 
+      Requirement: Link to (and apply) a stylesheet that you have created from scratch.
+    -->
+    <link rel="stylesheet" href="css/scratch-styles.css">
+</head>
+<body>
+
+    <!-- 
+      Requirement: At least three divs for positioning and styling blocks of content in the HTML page.
+      Below we use #header, #main-content, and #tableau-section.
+    -->
+
+    <div id="header">
+        <h1>My Music Page</h1>
+        <p>A scratch page dedicated to my passion for playing the piano and guitar.</p>
+        
+        <!-- Links back to professional pages and the piano web app -->
+        <nav>
+            <a href="index.html">home</a> | 
+            <a href="piano.html">piano game</a>
+        </nav>
+
+        <!-- Hyperlinks to every section on the page -->
+        <div class="sections-nav" style="margin-top: 15px; font-size: 0.95em;">
+            Jump to: 
+            <a href="#hobbies" style="margin: 0 10px;">Hobby Section</a> | 
+            <a href="#photo" style="margin: 0 10px;">Photo</a> | 
+            <a href="#video" style="margin: 0 10px;">YouTube Video</a> | 
+            <a href="#tableau-section" style="margin: 0 10px;">Tableau Graph</a>
+        </div>
+    </div>
+
+    <hr>
+
+    <div id="main-content">
+        
+        <h2 id="hobbies">My Hobbies & Playing History</h2>
+        
+        <!-- 
+          Requirement: An unordered list embedded in an ordered list.
+        -->
+        <h3>Favorite Instruments & Experience</h3>
+        <ol>
+            <li><strong>Piano Performance</strong>
+                <ul>
+                    <li>Playing for 15 years</li>
+                    <li>Focus: Classical music (Bach, Beethoven, Chopin)</li>
+                    <li>Favorite piece to play: "Liz on Top of the World" from Pride & Prejudice</li>
+                    <li>Currently being trained in jazz piano</li>
+                </ul>
+            </li>
+            <li><strong>Guitar Performance</strong>
+                <ul>
+                    <li>Playing for 9 years</li>
+                    <li>Focus: Classical arrangements and acoustic fingerstyle</li>
+                    <li>Mostly write original music for the guitar using a self-developed percussive picking technique</li>
+                </ul>
+            </li>
+        </ol>
+
+        <!-- 
+          Requirement: At least one image not from the Bootstrap theme.
+        -->
+        <h3 id="photo">My Photo</h3>
+        <img src="assets/img/myface.JPG" alt="Micah Wolf Cooley Profile" width="300" style="border-radius: 10px; border: 3px solid #800020; display: block; margin: 20px 0;">
+
+        <!-- 
+          Requirement: An embedded YouTube video.
+        -->
+        <h3 id="video">Featured Performance (Beethoven's Moonlight Sonata)</h3>
+        <div class="video-container" style="margin: 20px 0;">
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/4Tr0otuiQuU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <div id="tableau-section">
+        <!-- This ID matches our on-page anchor link above -->
+        <h2>Interactive Music & Business Data</h2>
+
+        <!-- 
+          Requirement: A live and interactive embedded Tableau graph.
+        -->
+        <div class='tableauPlaceholder' id='viz1733784392684' style='position: relative; max-width: 100%; margin: auto;'>
+            <noscript>
+                <a href='#'><img alt='U.S. Recorded Music Sales Volumes by Format' src='https://public.tableau.com/static/images/U_/U_S_RecordedMusicSalesVolumesbyFormat_0/SalesVolumeSingleYear/1_rss.png' style='border: none' /></a>
+            </noscript>
+            <object class='tableauViz' style='display:none;'>
+                <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                <param name='embed_code_version' value='3' /> 
+                <param name='site_root' value='' />
+                <param name='name' value='U_S_RecordedMusicSalesVolumesbyFormat_0/SalesVolumeSingleYear' />
+                <param name='tabs' value='no' />
+                <param name='toolbar' value='yes' />
+                <param name='static_image' value='https://public.tableau.com/static/images/U_/U_S_RecordedMusicSalesVolumesbyFormat_0/SalesVolumeSingleYear/1.png' /> 
+                <param name='animate_transition' value='yes' />
+                <param name='display_static_image' value='yes' />
+                <param name='display_spinner' value='yes' />
+                <param name='display_overlay' value='yes' />
+                <param name='display_count' value='yes' />
+                <param name='language' value='en-US' />
+            </object>
+        </div>                
+        <script type='text/javascript'>                    
+            var divElement = document.getElementById('viz1733784392684');                    
+            var vizElement = divElement.getElementsByTagName('object')[0];                    
+            vizElement.style.width='100%';
+            vizElement.style.height='600px';                     
+            var scriptElement = document.createElement('script');                    
+            scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
+            vizElement.parentNode.insertBefore(scriptElement, vizElement);                
+        </script>
+    </div>
+
+    <!-- Back to top navigation hyperlink -->
+    <div style="text-align: center; margin: 40px 0 20px 0;">
+        <a href="#header" style="font-weight: bold; color: #800020; text-decoration: none; border-bottom: 1px dashed #800020; font-size: 1.1em;">back to top</a>
+    </div>
+
+</body>
+</html>

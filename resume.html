@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Micah Wolf Cooley - Resume</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f5f9; /* Slate grey background */
+            color: #334155;            /* Slate dark text */
+        }
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;  /* White sheet container */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border-radius: 30px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        /* 
+          Two-column Flexbox Layout on wider screens 
+        */
+        .resume-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        @media (min-width: 768px) {
+            .resume-layout {
+                flex-direction: row;
+            }
+            .left-column {
+                flex: 1;
+                max-width: 300px;
+                border-right: 2px solid #e2e8f0;
+                padding-right: 30px;
+            }
+            .right-column {
+                flex: 2;
+                padding-left: 10px;
+            }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            border: 4px solid #475569;
+            object-fit: cover;
+            display: block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .profile-pic:hover {
+            transform: scale(1.05);
+        }
+        .contact-info {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #475569;
+            font-size: 0.95em;
+        }
+        .social-links {
+            text-align: center;
+            margin: 20px 0;
+        }
+        .social-links a {
+            display: inline-block;
+            padding: 8px 15px;
+            background-color: #475569; /* Slate blue */
+            color: rgb(253, 253, 253);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            width: 80%;
+            box-sizing: border-box;
+        }
+        .social-links a:hover {
+            background-color: #d97706; /* Amber Gold */
+        }
+        
+        .nav-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 10px 15px;
+            background-color: #475569; /* Slate blue */
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            text-align: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        .nav-buttons a:hover {
+            background-color: #d97706; /* Amber Gold */
+        }
+        h1 {
+            color: #1e293b;
+            margin: 10px 0;
+            font-size: 1.8em;
+            line-height: 1.2;
+        }
+        h2 {
+            color: #1e293b;
+            border-bottom: 2px solid #475569;
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.4em;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            border: 2px solid #e2e8f0; /* Thin slate border */
+            border-radius: 20px;
+            transition: all 0.2s ease;
+            background-color: #f8fafc; /* Very light cool grey */
+        }
+        .section:hover {
+            transform: translateY(-2px);
+            border-color: #d97706; /* Border highlights to Gold */
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        ul ul {
+            padding-left: 20px;
+            margin: 10px 0;
+            list-style-type: disc;
+        }
+        li {
+            margin-bottom: 10px;
+        }
+        .job-title {
+            font-weight: bold;
+            color: #1e293b;
+        }
+        .date {
+            color: #64748b;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+        .back-to-me {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 24px;
+            background-color: #d97706; /* Amber Gold background */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        .back-to-me:hover {
+            background-color: #b45309; /* Darker amber gold */
+            box-shadow: 0 6px 8px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* 
+          Skills-specific layout 
+        */
+        .skills-list li {
+            background-color: #f1f5f9;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            margin-bottom: 6px;
+            border-left: 3px solid #d97706;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="resume-layout">
+            <!-- Left Sidebar Column: Photo, Contact, Navigation, Skills -->
+            <div class="left-column">
+                <div class="header">
+                    <img src="assets/img/myface.JPG" alt="Micah Wolf Cooley" class="profile-pic">
+                    <h1>Micah Wolf Cooley</h1>
+                    <div class="contact-info">
+                        <p><strong>(805) 638-7313</strong></p>
+                        <p><a href="mailto:micahwc@byu.edu" style="color: #d97706; text-decoration: none; font-weight: bold;">micahwc@byu.edu</a></p>
+                        <p>Southern California / Provo, UT</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="mailto:micahwc@byu.edu">Email Me</a>
+                    </div>
+                    
+                    <div class="nav-buttons">
+                        <a href="#education">Education</a>
+                        <a href="#experience">Experience</a>
+                        <a href="#leadership">Leadership</a>
+                        <a href="#skills">Skills</a>
+                        <a href="scratch.html">Music (Scratch)</a>
+                        <a href="piano.html">Piano App</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Education, Experience, Leadership -->
+            <div class="right-column">
+                <div class="section" id="education">
+                    <h2>Education</h2>
+                    <ul>
+                        <li>
+                            <span class="job-title" style="font-size: 1.1em;">Brigham Young University</span>, Provo, UT
+                            <br>Accounting Major
+                            <br><span class="date">Expected Graduation: 2029</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section" id="experience">
+                    <h2>Experience</h2>
+                    <ul>
+                        <li style="margin-bottom: 20px;">
+                            <span class="job-title">HMC Solutions (Heffner-McLellan Cleaning Solutions)</span>
+                            <br><span class="date">Janitor | 2018 - 2019</span>
+                            <ul>
+                               <li>Cleaned and maintained various businesses and warehouses to ensure sanitization and safety standards.</li>
+                            </ul>
+                        </li>
+                        <li style="margin-bottom: 20px;">
+                            <span class="job-title">Jersey Mike's</span>
+                            <br><span class="date">Crew Member | Various times (2021 - 2023)</span>
+                            <ul>
+                                <li>Prepared fresh food, maintained kitchen cleanliness, washed dishes, and ensured a spotless store environment.</li>
+                                <li>Interacted daily with customers, delivering exceptional service and positive dining experiences.</li>
+                                <li>Rehired multiple times due to strong work ethic when returning from school breaks.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="job-title">Asphalt Professionals</span>
+                            <br><span class="date">Runner | Jun 2020 – Sept 2020</span>
+                            <ul>
+                                <li>Set up and cleaned up job sites, establishing safe working perimeters.</li>
+                                <li>Prepared paving materials for crew use and completed deep organization of the main warehouse.</li>
+                                <li>Completed administrative tasks in the office and assisted company executives with personal errands and assignments.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section" id="leadership">
+                    <h2>Leadership & Service</h2>
+                    <ul>
+                        <li style="margin-bottom: 20px;">
+                            <span class="job-title">The Church of Jesus Christ of Latter-day Saints</span>, South Carolina
+                            <br><span class="date">Spanish-Speaking Missionary | Two-Year Service</span>
+                            <ul>
+                                <li>Served the local community and individuals, finding great joy in service to fellow man.</li>
+                                <li>Had opportunities to lead over many missionaries, including supervising multiple groups and coordinating Spanish-speaking missionaries across the mission.</li>
+                                <li>Developed fluent verbal and written Spanish communication skills.</li>
+                            </ul>
+                        </li>
+                        <li>
+                            <span class="job-title">High School Student Government</span>
+                            <br><span class="date">Student Leader & Media Creator | High School Tenure</span>
+                            <ul>
+                                <li>Participated in planning student government initiatives and community activities.</li>
+                                <li>Helped create, shoot, and edit multimedia promotional material for the school.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="section" id="skills">
+                    <h2>Skills & Achievements</h2>
+                    <ul class="skills-list" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;">
+                        <li>Database Design & Development</li>
+                        <li>Entity Relationship Diagramming</li>
+                        <li>SQL</li>
+                        <li>Tableau</li>
+                        <li>Excel (Solver, Pivots, Charts)</li>
+                        <li>HTML, CSS, Bootstrap</li>
+                        <li>Flowchart Diagramming</li>
+                        <li>Visual Basic for Applications (VBA)</li>
+                        <li>Fluent in Spanish</li>
+                        <li>Piano (15 yrs) & Guitar (9 yrs)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Back to Me Button -->
+    <a href="index.html" class="back-to-me">Back to Me</a>
+</body>
+</html>

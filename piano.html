@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Piano Soundboard & Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #1e1e2f, #11111e);
+            color: #fff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+            font-size: 2.5em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #00d2ff, #3a7bd5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 0;
+        }
+
+        p.subtitle {
+            color: #8892b0;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        /* Game Panel Styles */
+        .game-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #3a7bd5;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            box-sizing: border-box;
+        }
+
+        .game-panel h2 {
+            margin-top: 0;
+            font-size: 1.3em;
+            color: #00d2ff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .game-btn {
+            background: #3a7bd5;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+        }
+
+        .game-btn:hover {
+            background: #00d2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.3);
+        }
+
+        .game-btn:active {
+            transform: translateY(0);
+        }
+
+        .feedback-msg {
+            font-size: 1.1em;
+            color: #a8b2d1;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 8px;
+            background: rgba(0,0,0,0.2);
+            line-height: 1.4;
+        }
+
+        .feedback-msg.success {
+            color: #10b981;
+            border: 1px solid #10b981;
+            background: rgba(16, 185, 129, 0.1);
+            font-weight: bold;
+        }
+
+        .feedback-msg.error {
+            color: #ef4444;
+            border: 1px solid #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .piano-container {
+            background: #000;
+            padding: 40px 20px 20px 20px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6), inset 0 3px 10px rgba(255,255,255,0.2);
+            position: relative;
+            border-top: 15px solid #860000; /* Red felt strip */
+            margin-bottom: 20px;
+        }
+
+        .keyboard {
+            display: flex;
+            position: relative;
+        }
+
+        /* White keys */
+        .key {
+            width: 60px;
+            height: 240px;
+            background: linear-gradient(to bottom, #fff 0%, #ebebeb 80%, #f5f5f5 100%);
+            border: 1px solid #ccc;
+            border-radius: 0 0 5px 5px;
+            box-shadow: 0 5px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+            z-index: 1;
+            box-sizing: border-box;
+            position: relative;
+            transition: background 0.1s ease;
+        }
+
+        .key:active, .key.active {
+            background: linear-gradient(to bottom, #ebebeb 0%, #dcdcdc 80%, #eaeaea 100%);
+            height: 236px;
+            margin-top: 4px;
+            box-shadow: 0 2px 2px rgba(0,0,0,0.2);
+        }
+
+        /* Black keys */
+        .key.black {
+            width: 36px;
+            height: 140px;
+            background: linear-gradient(to bottom, #333 0%, #000 80%, #222 100%);
+            border: 1px solid #000;
+            border-radius: 0 0 3px 3px;
+            box-shadow: 0 3px 3px rgba(0,0,0,0.4);
+            margin-left: -18px;
+            margin-right: -18px;
+            z-index: 2;
+            transition: background 0.1s ease;
+        }
+
+        .key.black:active, .key.black.active {
+            background: linear-gradient(to bottom, #222 0%, #111 80%, #000 100%);
+            height: 138px;
+            margin-top: 2px;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.4);
+        }
+
+        /* Label on keys */
+        .key-label {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #555;
+            font-size: 0.9em;
+            font-weight: bold;
+            pointer-events: none;
+            text-align: center;
+        }
+
+        .key.black .key-label {
+            color: #aaa;
+            bottom: 10px;
+            font-size: 0.8em;
+        }
+
+        /* Keyboard controls helper */
+        .instructions {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 25px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #a8b2d1;
+            max-width: 500px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .kbd-btn {
+            background: #333;
+            color: #00d2ff;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            border: 1px solid #555;
+        }
+
+        /* Navigation link */
+        .back-link {
+            color: #00d2ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+            border-bottom: 2px dashed #00d2ff;
+            padding-bottom: 2px;
+            margin-top: 10px;
+        }
+
+        .back-link:hover {
+            color: #3a7bd5;
+            border-color: #3a7bd5;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Piano Soundboard & Game</h1>
+    <p class="subtitle">Click the keys or use your computer keyboard to play. Try the guessing game below!</p>
+
+    <!-- Note Guessing Game Panel -->
+    <div class="game-panel">
+        <h2>Ear Training Game</h2>
+        <button id="gameBtn" class="game-btn">Play Random Note</button>
+        <div id="gameFeedback" class="feedback-msg">
+            Click the button to listen to a note, then click the matching piano key to guess!
+        </div>
+    </div>
+
+    <!-- Piano Keyboard -->
+    <div class="piano-container">
+        <div class="keyboard">
+            <!-- Octave 4 -->
+            <div class="key" data-note="C4" data-key="A"><span class="key-label">C<br><span class="kbd-btn">A</span></span></div>
+            <div class="key black" data-note="C#4" data-key="W"><span class="key-label">C#<br><span class="kbd-btn">W</span></span></div>
+            <div class="key" data-note="D4" data-key="S"><span class="key-label">D<br><span class="kbd-btn">S</span></span></div>
+            <div class="key black" data-note="D#4" data-key="E"><span class="key-label">D#<br><span class="kbd-btn">E</span></span></div>
+            <div class="key" data-note="E4" data-key="D"><span class="key-label">E<br><span class="kbd-btn">D</span></span></div>
+            <div class="key" data-note="F4" data-key="F"><span class="key-label">F<br><span class="kbd-btn">F</span></span></div>
+            <div class="key black" data-note="F#4" data-key="T"><span class="key-label">F#<br><span class="kbd-btn">T</span></span></div>
+            <div class="key" data-note="G4" data-key="G"><span class="key-label">G<br><span class="kbd-btn">G</span></span></div>
+            <div class="key black" data-note="G#4" data-key="Y"><span class="key-label">G#<br><span class="kbd-btn">Y</span></span></div>
+            <div class="key" data-note="A4" data-key="H"><span class="key-label">A<br><span class="kbd-btn">H</span></span></div>
+            <div class="key black" data-note="A#4" data-key="U"><span class="key-label">A#<br><span class="kbd-btn">U</span></span></div>
+            <div class="key" data-note="B4" data-key="J"><span class="key-label">B<br><span class="kbd-btn">J</span></span></div>
+            
+            <!-- Octave 5 -->
+            <div class="key" data-note="C5" data-key="K"><span class="key-label">C5<br><span class="kbd-btn">K</span></span></div>
+        </div>
+    </div>
+
+    <div class="instructions">
+        <strong>Keyboard Controls:</strong><br>
+        White Keys: <span class="kbd-btn">A</span> <span class="kbd-btn">S</span> <span class="kbd-btn">D</span> <span class="kbd-btn">F</span> <span class="kbd-btn">G</span> <span class="kbd-btn">H</span> <span class="kbd-btn">J</span> <span class="kbd-btn">K</span><br>
+        Black Keys: <span class="kbd-btn">W</span> <span class="kbd-btn">E</span> <span class="kbd-btn">T</span> <span class="kbd-btn">Y</span> <span class="kbd-btn">U</span>
+    </div>
+
+    <a href="scratch.html" class="back-link">Back to Music Page</a>
+
+    <script>
+        // Frequencies for piano notes
+        const noteFrequencies = {
+            "C4": 261.63, "C#4": 277.18, "D4": 293.66, "D#4": 311.13,
+            "E4": 329.63, "F4": 349.23, "F#4": 369.99, "G4": 392.00,
+            "G#4": 415.30, "A4": 440.00, "A#4": 466.16, "B4": 493.88,
+            "C5": 523.25
+        };
+
+        const noteList = Object.keys(noteFrequencies);
+
+        // Game State Variables
+        const gameState = {
+            activeNote: null,
+            isGuessing: false
+        };
+
+        // Web Audio API Context
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+        }
+
+        // Generate synthetic piano sound
+        function playTone(freq) {
+            initAudio();
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            // Create Audio Nodes
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+
+            osc.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            osc.type = 'triangle'; 
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+            // Volume Envelope
+            const now = audioCtx.currentTime;
+            gainNode.gain.setValueAtTime(0, now);
+            gainNode.gain.linearRampToValueAtTime(0.5, now + 0.01);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
+
+            osc.start(now);
+            osc.stop(now + 1.2);
+        }
+
+        // Active note triggers
+        function triggerNote(note) {
+            const freq = noteFrequencies[note];
+            if (freq) {
+                playTone(freq);
+                
+                // If game is active, check the guess!
+                if (gameState.isGuessing) {
+                    checkGuess(note);
+                }
+            }
+        }
+
+        // Game Logic
+        const gameBtn = document.getElementById('gameBtn');
+        const gameFeedback = document.getElementById('gameFeedback');
+
+        function playRandomNote() {
+            // Select random note
+            const randomIndex = Math.floor(Math.random() * noteList.length);
+            gameState.activeNote = noteList[randomIndex];
+            gameState.isGuessing = true;
+
+            // Update feedback UI
+            gameFeedback.className = "feedback-msg";
+            gameFeedback.innerHTML = "Listen closely... Note played! Click on the piano or type to guess which note it was.";
+            gameBtn.innerText = "Replay Note";
+
+            // Play the frequency
+            const freq = noteFrequencies[gameState.activeNote];
+            playTone(freq);
+        }
+
+        function checkGuess(guessedNote) {
+            if (guessedNote === gameState.activeNote) {
+                // Correct Guess!
+                gameFeedback.className = "feedback-msg success";
+                gameFeedback.innerHTML = `🎉 Correct! The note was indeed <strong>${gameState.activeNote.replace('4','').replace('5','5')}</strong>!`;
+                gameBtn.innerText = "Play Random Note";
+                gameState.isGuessing = false;
+            } else {
+                // Wrong Guess!
+                gameFeedback.className = "feedback-msg error";
+                // Convert flats/sharps for easier reading in message
+                gameFeedback.innerHTML = `❌ Try again! That wasn't the correct note. Click <strong>"Replay Note"</strong> to hear it again.`;
+            }
+        }
+
+        gameBtn.addEventListener('click', () => {
+            if (gameState.isGuessing) {
+                // Replay active note
+                const freq = noteFrequencies[gameState.activeNote];
+                playTone(freq);
+            } else {
+                // Start a new round
+                playRandomNote();
+            }
+        });
+
+        // Event Listeners for UI Keys
+        const keys = document.querySelectorAll('.key');
+        
+        keys.forEach(key => {
+            key.addEventListener('mousedown', () => {
+                const note = key.getAttribute('data-note');
+                triggerNote(note);
+                key.classList.add('active');
+            });
+
+            key.addEventListener('mouseup', () => {
+                key.classList.remove('active');
+            });
+
+            key.addEventListener('mouseleave', () => {
+                key.classList.remove('active');
+            });
+        });
+
+        // Keyboard mapping
+        const keyMap = {};
+        keys.forEach(key => {
+            const k = key.getAttribute('data-key').toLowerCase();
+            keyMap[k] = key;
+        });
+
+        window.addEventListener('keydown', (e) => {
+            const char = e.key.toLowerCase();
+            if (keyMap[char] && !e.repeat) {
+                const key = keyMap[char];
+                const note = key.getAttribute('data-note');
+                triggerNote(note);
+                key.classList.add('active');
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            const char = e.key.toLowerCase();
+            if (keyMap[char]) {
+                const key = keyMap[char];
+                key.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

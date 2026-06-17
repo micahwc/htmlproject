@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+        <meta name="description" content="Micah Wolf Cooley's Professional Portfolio" />
+        <meta name="author" content="Micah Wolf Cooley" />
+        <title>Micah Wolf Cooley - About Me</title>
+        <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico" />
+        <!-- Font Awesome icons (free version)-->
+        <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+        <!-- Google fonts-->
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+        <!-- Core theme CSS (includes Bootstrap)-->
+        <link href="css/styles.css" rel="stylesheet" />
+        
+        <!-- Custom layout overrides to remove left-sidebar layout and use top navigation layout -->
+        <style>
+            body {
+                padding-left: 0 !important;
+                padding-top: 0 !important;
+                background-color: #f8fafc;
+            }
+            .navbar {
+                background-color: #0f172a !important; /* Dark Slate background */
+                box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            }
+            .navbar-brand {
+                font-family: 'Playfair Display', serif;
+                font-weight: 700;
+                color: #0d9488 !important; /* Teal accent */
+            }
+            .nav-link {
+                font-family: 'Inter', sans-serif;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 0.05rem;
+                font-size: 0.9rem;
+            }
+            .hero-section {
+                min-height: calc(100vh - 56px);
+                display: flex;
+                align-items: center;
+            }
+            .img-profile-home {
+                width: 280px;
+                height: 280px;
+                object-fit: cover;
+                border: 6px solid #0f766e; /* Teal border */
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                transition: transform 0.3s ease;
+            }
+            .img-profile-home:hover {
+                transform: scale(1.03);
+            }
+            .social-icon {
+                background-color: #0f766e !important;
+                color: white !important;
+            }
+            .social-icon:hover {
+                background-color: #0d9488 !important;
+            }
+        </style>
+    </head>
+    <body id="page-top">
+        <!-- Top Navigation Bar-->
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="#page-top">Micah Wolf Cooley</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse justify-content-end" id="navbarResponsive">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link" href="scratch.html">Music (Scratch)</a></li>
+                        <li class="nav-item"><a class="nav-link" href="piano.html">Piano App</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Page Content-->
+        <div class="hero-section" id="about">
+            <div class="container py-5">
+                <div class="row align-items-center">
+                    <!-- Text Info Column -->
+                    <div class="col-lg-8 pr-lg-5">
+                        <h1 class="mb-3 font-weight-bold" style="font-size: 3.5rem;">
+                            Micah
+                            <span class="text-primary" style="color: #0f766e !important;">Wolf Cooley</span>
+                        </h1>
+                        <div class="subheading mb-4 text-muted" style="font-size: 1.25rem;">
+                            Southern California · (805) 638-7313 ·
+                            <a href="mailto:micahwc@byu.edu" style="color: #0f766e; text-decoration: none; border-bottom: 1px dashed #0f766e;">micahwc@byu.edu</a>
+                        </div>
+                        <p class="lead mb-5" style="font-size: 1.15rem; line-height: 1.8; color: #475569;">
+                            I am a Brigham Young University student majoring in Accounting (Expected Graduation: 2029). 
+                            My long-term career goal is to enter public service as a government official and serve my community. 
+                            Outside of my academic interests, I have been playing the classical piano for 15 years and the guitar for 9 years. 
+                            I also served a two-year LDS mission in South Carolina, where I learned to speak fluent Spanish and found great joy in serving my fellow man.
+                        </p>
+                        <div class="social-icons">
+                            <a class="social-icon" href="mailto:micahwc@byu.edu"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                    <!-- Image Column -->
+                    <div class="col-lg-4 text-center mt-5 mt-lg-0">
+                        <img class="img-fluid rounded-circle img-profile-home" src="assets/img/myface.JPG" alt="Micah Wolf Cooley Profile Photo" />
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bootstrap core JS-->
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
